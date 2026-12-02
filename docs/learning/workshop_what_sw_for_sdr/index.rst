@@ -628,10 +628,9 @@ Hands on exercises
 ------------------
 
 .. toctree::
-   :maxdepth: 1
+   :maxdepth: 2
 
-   beginner_sdr_exercises/index
-   advanced_sdr_exercises/index
+   exercises/index
 
 
 References
