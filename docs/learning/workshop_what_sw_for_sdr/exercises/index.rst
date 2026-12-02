@@ -13,9 +13,8 @@ Requirements
 .. important::
 
    **Manual setups only:** download the exercise files before starting —
-   :download:`beginner_exercises.zip <beginner_exercises.zip>` and
-   :download:`advanced_exercises.zip <advanced_exercises.zip>` — and
-   extract the archives to your Desktop to follow along.
+   :download:`sdr_exercises.zip <sdr_exercises.zip>` — and
+   extract the archive to your Desktop to follow along.
 
    With the **workshop package** (the recommended Linux setup) you do **not** need this
    download: the ``setup`` script installs the exercises to your Desktop automatically.
@@ -65,8 +64,7 @@ if that is the case you can skip to the :ref:`setting-up-your-sdr` section.
             pip install pyadi-iio
 
          With the manual route, also download the exercise files:
-         :download:`beginner_exercises.zip <beginner_exercises.zip>` and
-         :download:`advanced_exercises.zip <advanced_exercises.zip>`, and extract them to
+         :download:`sdr_exercises.zip <sdr_exercises.zip>`, and extract them to
          your Desktop.
 
    .. tab-item:: Windows
@@ -112,8 +110,8 @@ if that is the case you can skip to the :ref:`setting-up-your-sdr` section.
    If you installed via the workshop package, the exercises live under
    ``~/Desktop/datax-workshops/what-sw-for-my-sdr``, with one numbered folder per
    exercise. Where the steps below refer to a folder such as **2-sinewave-loopback**,
-   that is the location. If you downloaded the ``.zip`` archives instead, use wherever you
-   extracted them.
+   that is the location. If you downloaded the ``.zip`` archive instead, use wherever you
+   extracted it.
 
 .. _setting-up-your-sdr:
 
