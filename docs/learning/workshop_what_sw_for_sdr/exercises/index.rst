@@ -1,14 +1,15 @@
 
 .. workshop-guide-start
 
-Exercises
-=========
+Hands-on Exercises
+==================
 
 This page contains the hands-on SDR exercises of the workshop, demonstrating real-world
 software-defined radio applications using ADI's SDR platforms.
 These exercises showcase the power of reconfigurable software running on specialized hardware,
 allowing you to implement complex signal processing algorithms without custom hardware design.
 
+.. workshop-guide-end
 
 Requirements
 ~~~~~~~~~~~~
@@ -197,7 +198,9 @@ you run the exercises from:
       `Customizing the Pluto configuration – USB Ethernet Compatibility Mode
       <https://analogdevicesinc.github.io/system-level/tools/pluto/users/customizing/#usb-ethernet-compatibility-modes>`__.
 
-**4. Confirm the connection.**
+.. workshop-guide-start
+
+**1. Confirm the connection.**
 
 .. code-block:: bash
 
@@ -432,8 +435,12 @@ Click the **Stop** button (red square) on each device when finished.
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 What is the easiest way to validate the basic functionalities of an SDR and analyze performance metrics?
-Add a loopback cable between TX and RX channels, transmit a complex sinusoid, and look at the
-spectrum on the receive side.
+
+.. important::
+
+   Add a loopback cable between TX and RX channels, transmit a complex sinusoid, and look at the
+   spectrum on the receive side.
+
 
 Through this basic test:
 
