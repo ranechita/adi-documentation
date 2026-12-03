@@ -1,4 +1,6 @@
+
 .. workshop-guide-start
+
 Exercises
 =========
 
@@ -3026,4 +3028,5 @@ To access the 2nd TX and RX channels, you need to add U.FL to SMA cables on Rx2 
 #. Run the script from the terminal with ``python3 python_loopback_sine_pluto_2rx_2tx.py``.
 
 #. Observe the 2Rx 2Tx loopback results showing independent reception on both channels.
+
 .. workshop-guide-end
