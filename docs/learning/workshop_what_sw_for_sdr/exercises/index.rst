@@ -1,3 +1,4 @@
+.. workshop-guide-start
 Exercises
 =========
 
@@ -307,8 +308,8 @@ other boards.
 
 .. _qpsk-console-messaging:
 
-Console Messaging (Pluto, Jupiter)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1. Console Messaging (Pluto, Jupiter)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Packet-based QPSK system where messages are transmitted in bursts and displayed on console.
 Each packet contains: access key (preamble), payload length, message data, and CRC32 checksum.
@@ -425,8 +426,8 @@ Click the **Stop** button (red square) on each device when finished.
 
 .. _sinewave-loopback:
 
-Transmit and receive a complex sinusoid (Sinewave Loopback)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2. Transmit and receive a complex sinusoid (Sinewave Loopback)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 What is the easiest way to validate the basic functionalities of an SDR and analyze performance metrics?
 Add a loopback cable between TX and RX channels, transmit a complex sinusoid, and look at the
@@ -1259,8 +1260,8 @@ exposes its hardware through sysfs.
 or when you need the lowest-level access to IIO attributes without any library overhead.
 
 
-Waterfall monitoring using skills
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+3. Waterfall monitoring using skills
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 A **waterfall** display is a standard first view for exploring a band, verifying a transmitter
 and diagnosing problems in an RF link because it shows how the spectrum changes over time.
@@ -1345,8 +1346,8 @@ FFT plot and the waterfall pluto. It should also add some controls both for the 
 
    FFT and waterfall window with the Pluto and display controls
 
-Decoding Analog video
-~~~~~~~~~~~~~~~~~~~~~
+4. Decoding Analog video
+~~~~~~~~~~~~~~~~~~~~~~~~
 
 This exercise also features a SKILL.md for claude, and uses a frequency of 5782MHz, which
 is not readily available on Pluto. Fortunately, there are firmware configurations that can
@@ -1391,8 +1392,8 @@ when run will look something like:
 
    FPV video scanner application showing the decoded drone video, detections and sweep spectrum
 
-Binary Phase Shift Keying (BPSK)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+5. Binary Phase Shift Keying (BPSK)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Binary Phase Shift Keying is the simplest type of Phase Modulation where the binary data (bits 0 and 1)
 are encoded using two distinct phase states of the carrier.
@@ -1848,8 +1849,8 @@ Follow these steps:
 
 .. _sdr-qpsk:
 
-Quadrature Phase Shift Keying (QPSK)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6. Quadrature Phase Shift Keying (QPSK)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 QPSK is similar to BPSK but has more symbols. It encodes 2 bits per symbol using four
 constellation points at 45°, 135°, 225°, and 315°. This doubles spectral efficiency compared to BPSK.
@@ -2215,8 +2216,8 @@ Follow these steps:
    #. Click the **Stop** button (red square) when finished.
 
 
-Amplitude Shift Keying (ASK) in GNU Radio (Pluto, Jupiter)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+7. Amplitude Shift Keying (ASK) in GNU Radio (Pluto, Jupiter)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ASK encodes data by varying signal amplitude. This exercise uses 4-ASK with symbol levels
 between (0, 1/3, 2/3, 1).
@@ -2325,8 +2326,8 @@ Follow these steps:
    #. Click the **Stop** button (red square) when finished.
 
 
-Digital QAM Modulation (Pluto)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+8. Digital QAM Modulation (Pluto)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 This DataX exercise explores **16-QAM (Quadrature Amplitude Modulation)**, a higher-order
 modulation scheme that encodes 4 bits per symbol by varying both phase and amplitude.
@@ -2438,8 +2439,8 @@ The flowgraph contains:
 #. Click the **Stop** button (red square) when finished.
 
 
-QPSK Synchronization (Symbol Sync, Costas Loop)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+9. QPSK Synchronization (Symbol Sync, Costas Loop)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 These exercises build on the QPSK fundamentals covered in the
 :ref:`QPSK exercises <sdr-qpsk>`.
@@ -2793,8 +2794,8 @@ Modify the flowgraph to:
 #. Observe whether Costas Loop alone can acquire lock (hint: it usually cannot - FLL is essential)
 #. Restore FLL and observe two-stage frequency correction: FLL (coarse) → Costas (fine)
 
-Doppler Radar with GNU Radio (Pluto)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+10. Doppler Radar with GNU Radio (Pluto)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. note::
 
@@ -2879,8 +2880,8 @@ Follow these steps:
    support this exercise.
 
 
-Enabling 2nd TX and RX Channels (Pluto)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+11. Enabling 2nd TX and RX Channels (Pluto)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 This exercise demonstrates how to enable and use both TX/RX channel pairs on the AD9361
 transceiver in Pluto. Using PyADI-IIO, you can reuse the code and run it on different SDRs
@@ -3025,3 +3026,4 @@ To access the 2nd TX and RX channels, you need to add U.FL to SMA cables on Rx2 
 #. Run the script from the terminal with ``python3 python_loopback_sine_pluto_2rx_2tx.py``.
 
 #. Observe the 2Rx 2Tx loopback results showing independent reception on both channels.
+.. workshop-guide-end
