@@ -1358,14 +1358,16 @@ FFT plot and the waterfall pluto. It should also add some controls both for the 
 4. Decoding Analog video
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-This exercise also features a SKILL.md for claude, and uses a frequency of 5782MHz, which
-is not readily available on Pluto. Fortunately, there are firmware configurations that can
-be applied to pluto to "hack" it:
+.. important::
 
-**Prerequisites:**
+   This exercise also features a SKILL.md for claude, and uses a frequency of 5782MHz, which
+   is not readily available on Pluto. Fortunately, there are firmware configurations that can
+   be applied to pluto to "hack" it:
 
-* **Pluto hack**: `Customizing Pluto <https://analogdevicesinc.github.io/system-level/tools/pluto/users/customizing/#configuration-via-u-boot>`__
-* **Pluto firmware update**: `Firmware Update Guide <https://wiki.analog.com/university/tools/pluto/users/firmware>`__
+   **Prerequisites:**
+
+   * **Pluto hack**: `Customizing Pluto <https://analogdevicesinc.github.io/system-level/tools/pluto/users/customizing/#configuration-via-u-boot>`__
+   * **Pluto firmware update**: `Firmware Update Guide <https://wiki.analog.com/university/tools/pluto/users/firmware>`__
 
 This exercise targets a Drone with a camera, which we provide at the workshop, broadcasting
 the video signal at 5732.1 MHz. Claude was used to create a draft of an application that
