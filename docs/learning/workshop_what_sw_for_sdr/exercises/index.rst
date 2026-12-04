@@ -111,11 +111,9 @@ if that is the case you can skip to the :ref:`setting-up-your-sdr` section.
 
 .. note::
 
-   If you installed via the workshop package, the exercises live under
-   ``~/Desktop/datax-workshops/what-sw-for-my-sdr``, with one numbered folder per
-   exercise. Where the steps below refer to a folder such as **2-sinewave-loopback**,
-   that is the location. If you downloaded the ``.zip`` archive instead, use wherever you
-   extracted it.
+   The steps below assume the exercises live under ``~/Desktop/exercises``, with one
+   numbered folder per exercise, for example ``~/Desktop/exercises/2-sinewave-loopback``.
+   If your exercises are in a different location, adjust the paths accordingly.
 
 .. _setting-up-your-sdr:
 
@@ -223,6 +221,8 @@ you run the exercises from:
 .. _setting-up-jupiter:
 .. _booting-jupiter:
 
+.. workshop-guide-end
+
 Setting up the Jupiter SDR
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -311,6 +311,8 @@ documentation:
 Once it is up on the network, connect to it and run the Talise exercises the same way as the
 other boards.
 
+.. workshop-guide-start
+
 .. _qpsk-console-messaging:
 
 1. Console Messaging (Pluto, Jupiter)
@@ -348,18 +350,18 @@ Follow these steps on the **receiver** device:
 
       QPSK Pluto Setup - antennas connected to the RX and TX connectors
 
-#. Open the terminal and navigate to the Desktop directory, then launch GNU Radio Companion:
+#. Open the terminal and navigate to the exercises directory, then launch GNU Radio Companion:
 
    .. shell::
       :user: analog
       :group: analog
       :show-user:
 
-      $ cd ~/Desktop/datax-workshops/what-sw-for-my-sdr
+      $ cd ~/Desktop/exercises
       $ gnuradio-companion
 
 #. In GNU Radio Companion, open **console_message_receiver_pluto.grc** from
-   **1-qpsk-console-messaging → pluto → receiver_pluto**.
+   ``~/Desktop/exercises/1-qpsk-console-messaging/pluto/receiver_pluto``.
 
 #. Click the **Execute** button (green arrow) to run the flowgraph.
 
@@ -412,11 +414,11 @@ Click the **Stop** button (red square) on each device when finished.
          :group: analog
          :show-user:
 
-         $ cd ~/Desktop/datax-workshops/what-sw-for-my-sdr
+         $ cd ~/Desktop/exercises
          $ gnuradio-companion
 
    #. In GNU Radio Companion, open **console_message_receiver_jupiter.grc** from
-      **1-qpsk-console-messaging → jupiter → receiver_jupiter**.
+      ``~/Desktop/exercises/1-qpsk-console-messaging/jupiter/receiver_jupiter``.
 
    #. Click the **Execute** button (green arrow) to run the flowgraph.
 
@@ -629,9 +631,9 @@ Follow the next steps:
       Pluto SDR with loopback cable connecting TX to RX
 
 #. Open the exercises folder
-   (``cd ~/Desktop/datax-workshops/what-sw-for-my-sdr``).
+   (``cd ~/Desktop/exercises``).
 
-#. Go to **2-sinewave-loopback → python** subfolder.
+#. Go to the ``~/Desktop/exercises/2-sinewave-loopback/python`` folder.
 
 #. Open a terminal in this folder and type:
 
@@ -691,7 +693,7 @@ Follow the next steps:
 
          Jupiter SDR with loopback cable connecting TX1A to RX1A
 
-   #. Go to **2-sinewave-loopback → python** and open **python_loopback_sine_jupiter.py**
+   #. Go to ``~/Desktop/exercises/2-sinewave-loopback/python`` and open **python_loopback_sine_jupiter.py**
       using **Visual Studio Code IDE**.
 
    #. Observe the "Configure SDR" section for Jupiter using ``adi.adrv9002``:
@@ -749,7 +751,7 @@ Follow the next steps:
 
    Follow these steps:
 
-   #. Go to **2-sinewave-loopback → python** and open **python_loopback_sine_talise_zu11eg.py**
+   #. Go to ``~/Desktop/exercises/2-sinewave-loopback/python`` and open **python_loopback_sine_talise_zu11eg.py**
       using **Visual Studio Code IDE**.
 
    #. Make the following hardware setup with TX1A_P/N connected to RX1A_P/N via loopback cables.
@@ -819,7 +821,7 @@ Follow these steps:
       $ gnuradio-companion
 
 #. In GNU Radio Companion, open **sinewave_loopback_pluto.grc** from
-   **2-sinewave-loopback → gnu-radio**.
+   ``~/Desktop/exercises/2-sinewave-loopback/gnu-radio``.
 
    .. figure:: images/exercises/pluto_exercises/sinewave_loopback/gnuradio_sinewave_loopback.png
       :align: center
@@ -874,10 +876,11 @@ Follow these steps:
          :group: analog
          :show-user:
 
-         $ cd ~/Desktop/datax-workshops/what-sw-for-my-sdr
+         $ cd ~/Desktop/exercises
          $ gnuradio-companion
 
-   #. In GNU Radio Companion, open **2-sinewave-loopback → gnu-radio → sinewave_loopback_jupiter.grc**.
+   #. In GNU Radio Companion, open **sinewave_loopback_jupiter.grc** from
+      ``~/Desktop/exercises/2-sinewave-loopback/gnu-radio``.
 
    #. Observe the flowgraph structure showing the transmitter and receiver chains:
 
@@ -924,7 +927,7 @@ Follow these steps:
 
          Jupiter SDR setup with double loopback: TX1A→RX1A and TX2A→RX2A
 
-   #. Go to **2-sinewave-loopback → python** and open **python_loopback_sine_jupiter.py**
+   #. Go to ``~/Desktop/exercises/2-sinewave-loopback/python`` and open **python_loopback_sine_jupiter.py**
       using **Visual Studio Code IDE**.
 
    #. Observe that the script uses ``adi.adrv9002`` for Jupiter:
@@ -1004,6 +1007,33 @@ This exercise demonstrates these approaches using the RX gain attribute as an ex
 
 **Why This Approach:** Python scripts provide programmatic access to IIO attributes, making it easy to automate configuration, log values, and integrate SDR control into larger applications.
 
+The script for this exercise, ``iio_explore_pyadi.py``, does more than read and write one
+attribute: it sets the RX gain, captures data with that setting, and then uses the
+`Genalyzer <https://analogdevicesinc.github.io/genalyzer/master/>`__ library to measure the
+effect on the received spectrum (SNR, SFDR, noise floor), so you can see what tweaking an
+attribute actually does to the signal.
+
+.. important::
+
+   Make sure the provided loopback cable is connected between the RX and TX channels —
+   the script transmits a test tone and measures it on the receiver.
+
+   .. figure:: ../images/hw_setup/pluto_loopback_setup.jpg
+      :align: center
+      :width: 20em
+
+      Pluto SDR with loopback cable connecting TX to RX
+
+.. note::
+
+   The script needs the ``genalyzer`` and ``matplotlib`` Python packages. They are already
+   installed on the workshop Raspberry Pi 5 image and by the workshop package. On a manual
+   setup, install them with:
+
+   .. code-block:: bash
+
+      pip install "genalyzer[fftw]" matplotlib
+
 **Steps:**
 
 #. Open a terminal from the taskbar:
@@ -1021,7 +1051,7 @@ This exercise demonstrates these approaches using the RX gain attribute as an ex
       :group: analog
       :show-user:
 
-      $ cd ~/Desktop/datax-workshops/what-sw-for-my-sdr/3-debugging-and-tweaking-iio-attributes
+      $ cd ~/Desktop/exercises/3-debugging-and-tweaking-iio-attributes
 
 #. Open the IIO exploration script in VScode IDE:
 
@@ -1036,50 +1066,216 @@ This exercise demonstrates these approaches using the RX gain attribute as an ex
 
 #. Run the script from the terminal with ``python3 iio_explore_pyadi.py``.
 
+#. Read the gain values and the measurement summary printed in the terminal, then press
+   **Enter** to display the FFT plot.
+
+#. Close the plot window to end the script.
+
+**How the Script Works:**
+
+The script goes through five stages:
+
+#. **Connect and configure the radio.** A PyADI-IIO ``adi.Pluto`` object is created, which
+   opens the IIO context. Each assignment below is a write to an IIO attribute of the
+   ``ad9361-phy`` device. The RX and TX LO are set to the same frequency so that the
+   transmitted tone lands inside the receive band:
+
+   .. code-block:: python
+      :linenos:
+      :lineno-start: 6
+      :class: code-spaced
+
+      sample_rate = 2e6      # Hz
+      center_freq = 915e6    # Hz, same LO for TX and RX so the tone lands in the RX band
+      tone_freq = 200e3      # Hz, offset of the test tone from the LO
+      nfft = 4096            # FFT size
+      navg = 4               # number of FFTs averaged together
+      adc_bits = 12          # Pluto (AD9363) ADC resolution
+
+      sdr = adi.Pluto(uri="ip:192.168.2.1")
+      sdr.sample_rate = int(sample_rate)
+      sdr.rx_lo = int(center_freq)
+      sdr.tx_lo = int(center_freq)
+      sdr.rx_rf_bandwidth = int(sample_rate)
+      sdr.tx_rf_bandwidth = int(sample_rate)
+      sdr.rx_buffer_size = nfft * navg
+
+   .. note::
+
+      The script connects to the Pluto at its default USB network address,
+      ``ip:192.168.2.1``. If your Pluto uses a different address, change the ``uri``.
+
+#. **Transmit a test tone.** The FPGA DDS generates a single 200 kHz tone, so there is a
+   known signal to measure. The TX attenuation is set to -30 dB to avoid overdriving the
+   receiver through the cable:
+
+   .. code-block:: python
+      :linenos:
+      :lineno-start: 21
+      :class: code-spaced
+
+      # Transmit a test tone from the FPGA DDS, so there is a signal to measure
+      sdr.tx_hardwaregain_chan0 = -30
+      sdr.dds_single_tone(int(tone_freq), 0.5)
+
+#. **Read and write the RX gain attributes.** This is the core of the exercise. The gain
+   control mode is first switched to ``manual`` — in the automatic (AGC) modes the
+   transceiver chooses the gain itself, so a manually written value is not used. The gain
+   is then read, written, and read back to verify that the hardware accepted it:
+
+   .. code-block:: python
+      :linenos:
+      :lineno-start: 25
+      :class: code-spaced
+
+      # Set the RX gain control to manual
+      sdr.gain_control_mode_chan0 = 'manual'
+      print("RX gain control mode: " + sdr.gain_control_mode_chan0)
+
+      # Set the RX hardware gain for Pluto
+      print("RX gain before: " + str(sdr.rx_hardwaregain_chan0))
+      sdr.rx_hardwaregain_chan0 = 15
+      print("RX gain after: " + str(sdr.rx_hardwaregain_chan0))
+
+   These two properties map to the ``gain_control_mode`` and ``hardwaregain`` attributes
+   of the ``voltage0`` input channel of ``ad9361-phy`` — the same attributes you will
+   access with ``iio_attr`` and through sysfs later in this exercise.
+
+#. **Capture data.** A few buffers are read and discarded so that the new settings have
+   settled, then one buffer is kept. The actual sample rate is read back from the hardware,
+   and the DDS and the RX buffer are released:
+
+   .. code-block:: python
+      :linenos:
+      :lineno-start: 34
+      :class: code-spaced
+
+      # Capture: throw away a few buffers so the new settings have settled
+      for _ in range(10):
+          sdr.rx()
+      rx_samples = sdr.rx()
+      fs = float(sdr.sample_rate)  # the rate the hardware actually runs at
+
+      sdr.disable_dds()
+      sdr.rx_destroy_buffer()
+
+#. **Analyze the spectrum with Genalyzer.** The raw I and Q ADC codes are turned into an
+   averaged, windowed FFT scaled to dBFS. A Fourier analysis is then configured: the
+   largest tone is tagged as the carrier (signal), harmonics up to the 3rd are tracked,
+   and the bins around DC are kept out of the noise calculation because they contain the
+   LO leakage:
+
+   .. code-block:: python
+      :linenos:
+      :lineno-start: 43
+      :class: code-spaced
+
+      # FFT of the raw ADC codes, scaled to dBFS
+      i_codes = np.real(rx_samples).astype(np.int16)
+      q_codes = np.imag(rx_samples).astype(np.int16)
+      fft_cplx = gn.fft(i_codes, q_codes, adc_bits, navg, nfft, gn.Window.BLACKMAN_HARRIS,
+                        gn.CodeFormat.TWOS_COMPLEMENT)
+
+      # Fourier analysis: the largest tone is the carrier, everything else is spur or noise
+      key = "fa"
+      gn.mgr_remove(key)
+      gn.fa_create(key)
+      gn.fa_fsample(key, fs)
+      gn.fa_fdata(key, fs)
+      gn.fa_max_tone(key, "A", gn.FaCompTag.SIGNAL, 4)
+      gn.fa_hd(key, 3)                   # track harmonics up to the 3rd
+      gn.fa_ssb(key, gn.FaSsb.DEFAULT, 4)
+      gn.fa_ssb(key, gn.FaSsb.DC, 4)     # keep the DC / LO leakage bins out of the noise
+      results = gn.fft_analysis(key, fft_cplx, nfft, gn.FreqAxisType.DC_CENTER)
+
+   The rest of the script prints a summary of the results and plots the spectrum.
+
 **What You'll See:**
 
-The script demonstrates how to:
-
-* Create an IIO context (connection to the SDR)
-* Access device objects (ad9361-phy for Pluto's RF transceiver)
-* Read channel attributes (hardwaregain for RX gain)
-* Write channel attributes (set new gain values)
-* Verify changes by reading back the value
-
-.. code-block:: python
-   :linenos:
-   :lineno-start: 1
-   :class: code-spaced
-
-   import adi
-
-   # Create IIO context - connects to Pluto SDR
-   sdr = adi.Pluto("ip:pluto.local")
-
-   # Access RX channel object
-   rx_channel = sdr.rx()
-
-   # Read current RX gain
-   current_gain = sdr.rx_hardwaregain_chan0
-   print(f"Current RX gain: {current_gain} dB")
-
-   # Set new RX gain value
-   sdr.rx_hardwaregain_chan0 = 10  # Set to 10 dB
-   print("Set RX gain to 10 dB")
-
-   # Read back to verify
-   new_gain = sdr.rx_hardwaregain_chan0
-   print(f"New RX gain: {new_gain} dB")
-
-**Expected Output:**
+The terminal first shows the gain attributes being read and written, followed by the
+Genalyzer summary. The measured values (shown as ``...`` below) depend on your setup:
 
 .. code-block:: text
 
-   Current RX gain: 0 dB
-   Set RX gain to 10 dB
-   New RX gain: 10 dB
+   RX gain control mode: manual
+   RX gain before: ...
+   RX gain after: 15
+   analysistype: ...
+   signaltype: ...
+   nfft: 4096.000
+   datasize: ...
+   fbin: ...
+   fdata: ...
+   fsample: ...
+   fshift: ...
+   fsnr: ...
+   snr: ...
+   sinad: ...
+   sfdr: ...
+   abn: ...
+   nsd: ...
+   carrierindex: ...
+   maxspurindex: ...
+   ab_width: ...
+   Press Enter to display the FFT plot...
 
-**Key Insight:** PyADI-IIO provides a Python-friendly interface to IIO attributes. Under the hood, it's reading and writing the same kernel attributes you'll access with the other tools.
+The most useful entries of the summary are:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 15 15 70
+
+   * - Key
+     - Unit
+     - Meaning
+   * - ``snr``
+     - dB
+     - Signal-to-Noise Ratio: power of the carrier relative to the noise
+   * - ``sinad``
+     - dB
+     - Signal-to-Noise-and-Distortion: carrier relative to noise plus distortion
+   * - ``sfdr``
+     - dBc
+     - Spurious-Free Dynamic Range: carrier relative to the largest spur
+   * - ``fsnr``
+     - dB
+     - Full-scale SNR: the SNR the signal would have if it were at full scale
+   * - ``abn``
+     - dBFS
+     - Average Bin Noise: the average noise level of one FFT bin
+   * - ``nsd``
+     - dBFS/Hz
+     - Noise Spectral Density: the noise power normalized to a 1 Hz bandwidth
+   * - ``fbin``
+     - Hz
+     - Width of one FFT bin (sample rate divided by the FFT size)
+   * - ``carrierindex``, ``maxspurindex``
+     - —
+     - Order indices identifying which analyzed tone is the carrier and which is the
+       largest spur
+
+After pressing **Enter**, a plot of the received spectrum opens. It shows:
+
+* the RX spectrum in dBFS, centered on the LO, with the test tone at +200 kHz
+* a green marker on the carrier and a red marker on the largest spur
+* a dashed line at the average bin noise level
+* a box with the SNR, SINAD, SFDR, FSNR, ABN and NSD values
+* the RX gain that was used, in the plot title
+
+These are the same measurements that Scopy displayed in the Genalyzer view of the FFT plot
+in the previous section, now computed from your own script.
+
+**Experiments to Try:**
+
+#. Change the RX gain on line 31 (for example to ``0``, ``30`` and ``50``) and run the
+   script again each time. Watch how the carrier level, the noise floor and the SNR change.
+#. Keep increasing the gain until the receiver starts to saturate: the carrier approaches
+   0 dBFS, more spurs appear, and the SFDR gets worse.
+#. Change ``tone_freq`` and check that the carrier marker moves to the new offset.
+#. Change the TX attenuation on line 22 (for example to ``-10`` or ``-50``) and compare
+   the effect with changing the RX gain.
+
+**Key Insight:** PyADI-IIO provides a Python-friendly interface to IIO attributes. Under the hood, it's reading and writing the same kernel attributes you'll access with the other tools — and because it is plain Python, the captured data can be handed straight to analysis libraries such as Genalyzer to quantify the effect of each change.
 
 **Using iio_attr Command-Line Utility**
 
@@ -1113,9 +1309,9 @@ The script demonstrates how to:
 
    .. code-block:: text
 
-      10
+      15
 
-   This shows the value you set in the previous PyADI-IIO exercise (10 dB).
+   This shows the value you set in the previous PyADI-IIO exercise (15 dB).
 
 #. Set RX gain to 5 dB:
 
@@ -1143,7 +1339,7 @@ The script demonstrates how to:
         :group: analog
         :show-user:
 
-        $ iio_attr -u ip:pluto.local
+        $ iio_attr -u ip:pluto.local -d
 
    * List all attributes for ad9361-phy device:
 
@@ -1369,6 +1565,18 @@ FFT plot and the waterfall pluto. It should also add some controls both for the 
    * **Pluto hack**: `Customizing Pluto <https://analogdevicesinc.github.io/system-level/tools/pluto/users/customizing/#configuration-via-u-boot>`__
    * **Pluto firmware update**: `Firmware Update Guide <https://wiki.analog.com/university/tools/pluto/users/firmware>`__
 
+.. important::
+
+   A receiver antenna must be connected to the **RX** antenna connector of the Pluto
+   before running this exercise — the video signal is received over the air, so without
+   an antenna nothing will be detected or decoded.
+
+   .. figure:: ../images/hw_setup/pluto_qpsk_setup.jpg
+      :align: center
+      :width: 20em
+
+      Pluto setup with the antenna connected to the RX connector
+
 This exercise targets a Drone with a camera, which we provide at the workshop, broadcasting
 the video signal at 5732.1 MHz. Claude was used to create a draft of an application that
 sweeps the spectrum and classifies transmissions, and decodes video input. The information from these runs were bundled into a skill
@@ -1506,12 +1714,12 @@ Follow these steps to run the BPSK transmission and reception experiment:
 
       Pluto SDR with loopback cable connecting TX to RX
 
-#. Go to **5-binary-phase-shift-keying-bpsk → python** and open **bpsk_loopback_pluto.py**
+#. Go to ``~/Desktop/exercises/5-binary-phase-shift-keying-bpsk/python`` and open **bpsk_loopback_pluto.py**
    using **Visual Studio Code IDE**.
 
 #. Run the script from the terminal with ``python3 bpsk_loopback_pluto.py``. Stop it by closing the window.
 
-#. Twelve plots appear showing the BPSK signal processing stages:
+#. A series of plots appear showing the BPSK signal processing stages:
 
    .. figure:: images/exercises/pluto_exercises/bpsk_loopback/bpsk_bits_transmitted.png
       :alt: BPSK Bits Transmitted
@@ -1576,13 +1784,6 @@ Follow these steps to run the BPSK transmission and reception experiment:
 
       RX constellation after timing recovery - mid-constellation points eliminated.
 
-   .. figure:: images/exercises/pluto_exercises/bpsk_loopback/bpsk_costas_loop_freq_vs_time.png
-      :alt: BPSK Costas Loop Frequency vs Time
-      :align: center
-      :width: 40em
-
-      Costas loop frequency error vs time - loop locking onto correct frequency.
-
    .. figure:: images/exercises/pluto_exercises/bpsk_loopback/bpsk_costas_loop_sample.png
       :alt: BPSK Costas Loop Samples
       :align: center
@@ -1613,7 +1814,7 @@ Follow these steps to run the BPSK transmission and reception experiment:
 
          Jupiter SDR setup with TX1A connected to RX1A via loopback cable
 
-   #. From **5-binary-phase-shift-keying-bpsk → python** subfolder, open **bpsk_loopback_jupiter.py**
+   #. From the ``~/Desktop/exercises/5-binary-phase-shift-keying-bpsk/python`` folder, open **bpsk_loopback_jupiter.py**
       using **Visual Studio Code IDE**.
 
    #. Observe in the script that the configuration uses ``adi.adrv9002`` for Jupiter:
@@ -1725,7 +1926,7 @@ Follow these steps to run the BPSK transmission and reception experiment:
 
    Follow these steps:
 
-   #. From **5-binary-phase-shift-keying-bpsk → python** subfolder, open **bpsk_pluto_loopback_talise_zu11eg.py**
+   #. From the ``~/Desktop/exercises/5-binary-phase-shift-keying-bpsk/python`` folder, open **bpsk_pluto_loopback_talise_zu11eg.py**
       using **Visual Studio Code IDE**.
 
    #. Observe the "Configure SDR" section for Talise:
@@ -1809,7 +2010,7 @@ Follow these steps:
       $ gnuradio-companion
 
 #. In GNU Radio Companion, open **BPSK_raw_loopback_pluto.grc** from
-   **5-binary-phase-shift-keying-bpsk → gnu-radio**.
+   ``~/Desktop/exercises/5-binary-phase-shift-keying-bpsk/gnu-radio``.
 
 #. Click the **Execute** button (green arrow) to run the flowgraph.
 
@@ -1848,7 +2049,7 @@ Follow these steps:
          $ gnuradio-companion
 
    #. In GNU Radio Companion, open **BPSK_raw_loopback_jupiter.grc** from
-      **5-binary-phase-shift-keying-bpsk → gnu-radio**.
+      ``~/Desktop/exercises/5-binary-phase-shift-keying-bpsk/gnu-radio``.
 
    #. Click the **Execute** button (green arrow) to run the flowgraph.
 
@@ -1944,7 +2145,7 @@ Follow these steps:
       $ gnuradio-companion
 
 #. In GNU Radio Companion, open **QPSK_raw_loopback_pluto.grc** from
-   **6-quadrature-phase-shift-keying-qpsk**.
+   ``~/Desktop/exercises/6-quadrature-phase-shift-keying-qpsk``.
 
 #. Click the **Execute** button (green arrow) to run the flowgraph.
 
@@ -1994,7 +2195,7 @@ Follow these steps:
          $ gnuradio-companion
 
    #. In GNU Radio Companion, open **QPSK_raw_loopback_jupiter.grc** from
-      **6-quadrature-phase-shift-keying-qpsk**.
+      ``~/Desktop/exercises/6-quadrature-phase-shift-keying-qpsk``.
 
    #. Click the **Execute** button (green arrow) to run the flowgraph.
 
@@ -2010,119 +2211,6 @@ Follow these steps:
 * These are varying with distance and temperature in time → need feedback loop to constantly adjust
 * The correct sample from the received signal needs to be extracted (not transitions)
 * Even if we do all these, if we rotate the constellation 180°, the symbols received will be out of place
-
-
-Constellation Modulator (Pluto)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Uses Root-Raised Cosine (RRC) filters for pulse shaping, giving a cleaner spectrum than raw QPSK.
-
-.. figure:: images/exercises/pluto_exercises/qpsk_gnuradio_const_modulator/qpsk_modulator_gnuradio_schematic.png
-   :align: center
-   :width: 45em
-
-   QPSK flowgraph with Constellation Modulator and RRC filter
-
-**Constellation Modulator block:** Maps bytes into symbols and applies RRC filter.
-
-**RRC filter at RX:** Completes the matched filter pair.
-
-Follow these steps:
-
-#. Make the loopback setup using Pluto with TX connected to RX via an SMA cable and connect it to your PC.
-
-   .. figure:: ../images/hw_setup/pluto_loopback_setup.jpg
-      :align: center
-      :width: 20em
-
-      Pluto SDR with loopback cable connecting TX to RX
-
-#. Open the terminal and launch GNU Radio Companion:
-
-   .. shell::
-      :user: analog
-      :group: analog
-      :show-user:
-
-      $ gnuradio-companion
-
-#. In GNU Radio Companion, open **constellation_modulator_loopback_pluto.grc** from
-   **6-quadrature-phase-shift-keying-qpsk → constellation-modulator**.
-
-#. Click the **Execute** button (green arrow) to run the flowgraph.
-
-#. Observe the output displays:
-
-   .. figure:: images/exercises/pluto_exercises/qpsk_gnuradio_const_modulator/qpsk_modulator_gnuradio_result_optimized_bw.png
-      :align: center
-      :width: 45em
-
-      The bandwidth is optimized due to matched filters (one from Const. Modulator at TX and one at RX)
-
-   .. figure:: images/exercises/pluto_exercises/qpsk_gnuradio_const_modulator/qpsk_modulator_gnuradio_result_undecimated_rx.png
-      :align: center
-      :width: 45em
-
-      The RX signal is not decimated by selecting the right samples
-
-#. Click the **Stop** button (red square) when finished.
-
-**Conclusion:** Using the Constellation Modulator block, the transmitted bits are mapped into IQ
-symbols and a RRC filter is applied on the Transmitter path, thus the bandwidth used is optimized.
-
-
-Frequency Locked Loop - FLL (Pluto)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Adds a Frequency Locked Loop (FLL) to automatically correct for oscillator differences between
-TX and RX, keeping the spectrum centered.
-
-.. figure:: images/exercises/pluto_exercises/qpsk_fll/qpsk_fll_gnuradio_schematic.png
-   :align: center
-   :width: 45em
-
-   QPSK flowgraph with FLL block that dynamically adjusts the frequency of the received spectrum
-
-Follow these steps:
-
-#. Make the loopback setup using Pluto with TX connected to RX via an SMA cable and connect it to your PC.
-
-   .. figure:: ../images/hw_setup/pluto_loopback_setup.jpg
-      :align: center
-      :width: 20em
-
-      Pluto SDR with loopback cable connecting TX to RX
-
-#. Open the terminal and launch GNU Radio Companion:
-
-   .. shell::
-      :user: analog
-      :group: analog
-      :show-user:
-
-      $ gnuradio-companion
-
-#. In GNU Radio Companion, open **FLL_loopback_pluto.grc** from
-   **6-quadrature-phase-shift-keying-qpsk → frequency-locked-loop-fll**.
-
-#. Click the **Execute** button (green arrow) to run the flowgraph.
-
-#. Use the slider to tweak the frequency offset between TX and RX. Observe how the spectrum after FLL
-   block stays centered around DC.
-
-   .. figure:: images/exercises/pluto_exercises/qpsk_fll/qpsk_fll_result1.png
-      :align: center
-      :width: 45em
-
-      Use the slider to tweak the frequency offset - observe spectrum after FLL stays centered around DC
-
-   .. figure:: images/exercises/pluto_exercises/qpsk_fll/qpsk_fll_result2.png
-      :align: center
-      :width: 40em
-
-      A more precise frequency offset correction still needs to be applied
-
-#. Click the **Stop** button (red square) when finished.
 
 
 Text File Messaging (Pluto, Jupiter)
@@ -2164,18 +2252,18 @@ Follow these steps:
 
       QPSK Pluto Setup - receiver antenna connected to RX connector
 
-#. Open the terminal and navigate to the Desktop directory, then launch GNU Radio Companion:
+#. Open the terminal and navigate to the exercises directory, then launch GNU Radio Companion:
 
    .. shell::
       :user: analog
       :group: analog
       :show-user:
 
-      $ cd ~/Desktop/datax-workshops/what-sw-for-my-sdr
+      $ cd ~/Desktop/exercises
       $ gnuradio-companion
 
 #. In GNU Radio Companion, open **qpsk_receiver_txtfile_pluto.grc** from
-   **6-quadrature-phase-shift-keying-qpsk → text-file-messaging → pluto → receiver_pluto**.
+   ``~/Desktop/exercises/6-quadrature-phase-shift-keying-qpsk/text-file-messaging/pluto/receiver_pluto``.
 
 #. Click the **Execute** button (green arrow) to run the flowgraph.
 
@@ -2213,11 +2301,11 @@ Follow these steps:
          :group: analog
          :show-user:
 
-         $ cd ~/Desktop/datax-workshops/what-sw-for-my-sdr
+         $ cd ~/Desktop/exercises
          $ gnuradio-companion
 
    #. In GNU Radio Companion, open **qpsk_receiver_txtfile_jupiter.grc** from
-      **6-quadrature-phase-shift-keying-qpsk → text-file-messaging → jupiter → receiver_jupiter**.
+      ``~/Desktop/exercises/6-quadrature-phase-shift-keying-qpsk/text-file-messaging/jupiter/receiver_jupiter``.
 
    #. Click the **Execute** button (green arrow) to run the flowgraph.
 
@@ -2272,7 +2360,7 @@ Follow these steps:
       $ gnuradio-companion
 
 #. In GNU Radio Companion, open **ASK_loopback_pluto.grc** from
-   **7-amplitude-shift-keying-ask**.
+   ``~/Desktop/exercises/7-amplitude-shift-keying-ask``.
 
 #. Click the **Execute** button (green arrow) to run the flowgraph.
 
@@ -2315,11 +2403,11 @@ Follow these steps:
          :group: analog
          :show-user:
 
-         $ cd ~/Desktop/datax-workshops/what-sw-for-my-sdr
+         $ cd ~/Desktop/exercises
          $ gnuradio-companion
 
    #. In GNU Radio Companion, open **ASK_loopback_jupiter.grc** from
-      **7-amplitude-shift-keying-ask**.
+      ``~/Desktop/exercises/7-amplitude-shift-keying-ask``.
 
    #. Click the **Execute** button (green arrow) to run the flowgraph.
 
@@ -2381,7 +2469,7 @@ achieving higher spectral efficiency at the cost of requiring better signal qual
 #. Load the 16QAM flowgraph:
 
    * Click **File** → **Open**
-   * Navigate to: ``~/Desktop/datax-workshops/what-sw-for-my-sdr/8-digital-qam-modulation``
+   * Navigate to: ``~/Desktop/exercises/8-digital-qam-modulation``
    * Open: ``16QAM_loopback_pluto.grc``
 
 **What You'll See Before Running:**
@@ -2450,8 +2538,8 @@ The flowgraph contains:
 #. Click the **Stop** button (red square) when finished.
 
 
-9. QPSK Synchronization (Symbol Sync, Costas Loop)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+9. QPSK Synchronization (Constellation Modulator, FLL, Symbol Sync, Costas Loop)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 These exercises build on the QPSK fundamentals covered in the
 :ref:`QPSK exercises <sdr-qpsk>`.
@@ -2460,11 +2548,123 @@ Before starting these exercises, complete the following QPSK exercises:
 * **QPSK GNU Radio Loopback Structure** - Understanding the full DSP chain
 * **Console Messaging** - Packet-based transmission
 * **QPSK Without Additional DSP** - Raw QPSK loopback
-* **QPSK Constellation Modulator** - RRC pulse shaping
-* **QPSK Frequency Locked Loop** - Coarse frequency correction
 
-The following exercises isolate and explain the Symbol Sync and Costas Loop blocks
-in detail.
+The following exercises add the receiver DSP blocks one at a time: the Constellation
+Modulator (RRC pulse shaping), the Frequency Locked Loop (coarse frequency correction),
+and then the Symbol Sync and Costas Loop blocks, each isolated and explained in detail.
+
+Constellation Modulator (Pluto)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Uses Root-Raised Cosine (RRC) filters for pulse shaping, giving a cleaner spectrum than raw QPSK.
+
+.. figure:: images/exercises/pluto_exercises/qpsk_gnuradio_const_modulator/qpsk_modulator_gnuradio_schematic.png
+   :align: center
+   :width: 45em
+
+   QPSK flowgraph with Constellation Modulator and RRC filter
+
+**Constellation Modulator block:** Maps bytes into symbols and applies RRC filter.
+
+**RRC filter at RX:** Completes the matched filter pair.
+
+Follow these steps:
+
+#. Make the loopback setup using Pluto with TX connected to RX via an SMA cable and connect it to your PC.
+
+   .. figure:: ../images/hw_setup/pluto_loopback_setup.jpg
+      :align: center
+      :width: 20em
+
+      Pluto SDR with loopback cable connecting TX to RX
+
+#. Open the terminal and launch GNU Radio Companion:
+
+   .. shell::
+      :user: analog
+      :group: analog
+      :show-user:
+
+      $ gnuradio-companion
+
+#. In GNU Radio Companion, open **constellation_modulator_loopback_pluto.grc** from
+   ``~/Desktop/exercises/9-quadrature-phase-shift-keying-qpsk/constellation-modulator``.
+
+#. Click the **Execute** button (green arrow) to run the flowgraph.
+
+#. Observe the output displays:
+
+   .. figure:: images/exercises/pluto_exercises/qpsk_gnuradio_const_modulator/qpsk_modulator_gnuradio_result_optimized_bw.png
+      :align: center
+      :width: 45em
+
+      The bandwidth is optimized due to matched filters (one from Const. Modulator at TX and one at RX)
+
+   .. figure:: images/exercises/pluto_exercises/qpsk_gnuradio_const_modulator/qpsk_modulator_gnuradio_result_undecimated_rx.png
+      :align: center
+      :width: 45em
+
+      The RX signal is not decimated by selecting the right samples
+
+#. Click the **Stop** button (red square) when finished.
+
+**Conclusion:** Using the Constellation Modulator block, the transmitted bits are mapped into IQ
+symbols and a RRC filter is applied on the Transmitter path, thus the bandwidth used is optimized.
+
+
+Frequency Locked Loop - FLL (Pluto)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Adds a Frequency Locked Loop (FLL) to automatically correct for oscillator differences between
+TX and RX, keeping the spectrum centered.
+
+.. figure:: images/exercises/pluto_exercises/qpsk_fll/qpsk_fll_gnuradio_schematic.png
+   :align: center
+   :width: 45em
+
+   QPSK flowgraph with FLL block that dynamically adjusts the frequency of the received spectrum
+
+Follow these steps:
+
+#. Make the loopback setup using Pluto with TX connected to RX via an SMA cable and connect it to your PC.
+
+   .. figure:: ../images/hw_setup/pluto_loopback_setup.jpg
+      :align: center
+      :width: 20em
+
+      Pluto SDR with loopback cable connecting TX to RX
+
+#. Open the terminal and launch GNU Radio Companion:
+
+   .. shell::
+      :user: analog
+      :group: analog
+      :show-user:
+
+      $ gnuradio-companion
+
+#. In GNU Radio Companion, open **FLL_loopback_pluto.grc** from
+   ``~/Desktop/exercises/9-quadrature-phase-shift-keying-qpsk/frequency-locked-loop-fll``.
+
+#. Click the **Execute** button (green arrow) to run the flowgraph.
+
+#. Use the slider to tweak the frequency offset between TX and RX. Observe how the spectrum after FLL
+   block stays centered around DC.
+
+   .. figure:: images/exercises/pluto_exercises/qpsk_fll/qpsk_fll_result1.png
+      :align: center
+      :width: 45em
+
+      Use the slider to tweak the frequency offset - observe spectrum after FLL stays centered around DC
+
+   .. figure:: images/exercises/pluto_exercises/qpsk_fll/qpsk_fll_result2.png
+      :align: center
+      :width: 40em
+
+      A more precise frequency offset correction still needs to be applied
+
+#. Click the **Stop** button (red square) when finished.
+
 
 Symbol Sync (Pluto)
 ^^^^^^^^^^^^^^^^^^^
@@ -2493,7 +2693,7 @@ This exercise isolates **Symbol Synchronization** (also called **symbol timing r
 #. Load the Symbol Sync flowgraph:
 
    * Click **File** → **Open**
-   * Navigate to: ``~/Desktop/datax-workshops/what-sw-for-my-sdr/9-quadrature-phase-shift-keying-qpsk/symbol-sync``
+   * Navigate to: ``~/Desktop/exercises/9-quadrature-phase-shift-keying-qpsk/symbol-sync``
    * Open: ``symbol_sync_loopback_pluto.grc``
 
 **Flowgraph Architecture:**
@@ -2647,7 +2847,7 @@ This exercise isolates the **Costas Loop**, a phase-locked loop (PLL) that perfo
 #. Load the Costas Loop flowgraph:
 
    * Click **File** → **Open**
-   * Navigate to: ``~/Desktop/datax-workshops/what-sw-for-my-sdr/9-quadrature-phase-shift-keying-qpsk/costas-loop``
+   * Navigate to: ``~/Desktop/exercises/9-quadrature-phase-shift-keying-qpsk/costas-loop``
    * Open: ``costas_loop_loopback_pluto.grc``
 
 **Flowgraph Architecture:**
@@ -2851,7 +3051,7 @@ Follow these steps:
       $ gnuradio-companion
 
 #. In GNU Radio Companion, open **doppler_radar.grc** from
-   **10-doppler-radar**.
+   ``~/Desktop/exercises/10-doppler-radar``.
 
    .. figure:: images/exercises/pluto_exercises/doppler_radar/gnu_radio_doppler_schematic.png
       :alt: Doppler Radar GNU Radio Flowgraph
@@ -2927,7 +3127,7 @@ To access the 2nd TX and RX channels, you need to add U.FL to SMA cables on Rx2 
       :group: analog
       :show-user:
 
-      $ code ~/Desktop/datax-workshops/what-sw-for-my-sdr/11-enabling-2nd-tx-and-rx-channels/python_loopback_sine_pluto_2rx_2tx.py
+      $ code ~/Desktop/exercises/11-enabling-2nd-tx-and-rx-channels/python_loopback_sine_pluto_2rx_2tx.py
 
 #. **Examine the code changes** to enable Tx2 and Rx2.
 
